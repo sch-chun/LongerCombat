@@ -1,0 +1,78 @@
+:: Config Widger longerCombat [widget]
+
+<<widget "showlongerConfig">>
+    <div class="numberslider-inline">
+        <label>
+        <<checkbox "$options.maplebirch.LongerCombat.midEjac" false true autocheck>>
+            <<=lanSwitch(
+                "Mid Combat Ejaculation",
+                "中途射精"
+            )>>
+        </label>
+    </div>
+    <div class="numberslider-inline">
+        <label>
+        <<checkbox "$options.maplebirch.LongerCombat.reduceStressTrauma" false true autocheck>>
+            <<=lanSwitch(
+                "Reduce stress/trauma gain in non-consensual combat",
+                "减轻非自愿战斗中的压力/创伤增长"
+            )>>
+        </label>
+    </div>
+    <br>
+    <div class="numberslider-inline">
+    <label><span><<lanSwitch 'Stress/Trauma Gain Rate (%)' '压力/创伤增长倍率(%)'>>: </span>
+    <<numberslider "$options.maplebirch.LongerCombat.stressTraumaRate" $options.maplebirch.LongerCombat.stressTraumaRate 0 100 5>>
+    </label>
+    </div>
+    <br>
+    <div class="numberslider-inline">
+    <label><span><<lanSwitch 'Time every turn(min)' '每回合时间(分)'>>: </span>
+    <<numberslider "$options.maplebirch.LongerCombat.time" $options.maplebirch.LongerCombat.time 1 10 1>>
+    </label>
+    </div>
+
+    <div class="numberslider-inline">
+    <label><span><<lanSwitch 'AP Multiple' 'AP倍率'>>: </span>
+    <<numberslider "$options.maplebirch.LongerCombat.mult" $options.maplebirch.LongerCombat.mult 1 5 0.1>>
+    </label>
+    </div>
+
+    <div class="numberslider-inline">
+    <label><span><<lanSwitch 'Ejaculate Rate' '射精概率'>>: </span>
+    <<numberslider "$options.maplebirch.LongerCombat.ejacRate" $options.maplebirch.LongerCombat.ejacRate 5 100 5>>
+    </label>
+    </div>
+
+    <div class="numberslider-inline">
+    <label><span><<lanSwitch 'OneMoreTime Rate' '再来一发概率'>>: </span>
+    <<numberslider "$options.maplebirch.LongerCombat.moreRate" $options.maplebirch.LongerCombat.moreRate 5 100 5>>
+    </label>
+    </div>
+
+    <div class="numberslider-inline">
+    <label><span><<lanSwitch 'Max OneMoreTime' '再来一发次数'>>: </span>
+    <<numberslider "$options.maplebirch.LongerCombat.moreTimes" $options.maplebirch.LongerCombat.moreTimes 1 10 1>>
+    </label>
+    </div>
+<</widget>>
+
+<<widget "longerCombatConfig">>
+<br>
+<span class='gold'><<lanSwitch "Longer Combat" "更长遭遇战">></span> : 
+<<set _link to lanSwitch('▼ expand', '▼ 展开')>>
+<span class='smallbutton'><<button _link>>
+    <<if _configExpand>>
+        <<replace #longerCombat>> <</replace>>
+        <<unset _configExpand>>
+    <<else>>
+        <<replace #longerCombat>><<showlongerConfig>><</replace>>
+        <<set _configExpand to true>>
+    <</if>>
+<</button>>
+</span>
+<br>
+<div id="longerCombat">
+
+</div>
+<</widget>>

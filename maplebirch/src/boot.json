@@ -1,0 +1,34 @@
+{
+  "name": "LongerCombat",
+  "version": "1.3.0-dol0.5.12.13-mb2",
+  "styleFileList": [],
+  "scriptFileList_inject_early": [],
+  "scriptFileList": [],
+  "tweeFileList": [
+    "options.twee"
+  ],
+  "imgFileList": [],
+  "additionFile": [
+    "longercombat.js",
+    "readme.md"
+  ],
+  "addonPlugin": [
+    {
+      "modName": "maplebirch",
+      "addonName": "maplebirchAddon",
+      "modVersion": ">=5.6.1",
+      "params": {
+        "script": [
+          "longercombat.js"
+        ]
+      }
+    }
+  ],
+  "dependenceInfo": [
+    {
+      "modName": "maplebirch",
+      "version": ">=5.6.1"
+    }
+  ],
+  "build": "11"
+}

@@ -1,0 +1,50 @@
+name: Build mod packages
+
+on:
+  push:
+    branches: [main, master]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Build mod zips
+        run: python scripts/build_mods.py
+
+      - name: Upload built packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: LongerCombat-packages
+          path: dist/*.zip
+
+      - name: Attach packages to tag release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.zip
+
+      - name: Publish rolling latest release
+        if: contains(github.event.head_commit.message, '[release]')
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Latest LongerCombat packages
+          make_latest: true
+          body: |
+            Auto-built LongerCombat packages for Degrees of Lewdity 0.5.12.13:
+
+            - maplebirch/src -> mb2 (requires maplebirch >= 5.6.1)
+            - simple-framework/src -> fix1 (requires Simple Frameworks 2.0.5)
+          files: dist/*.zip

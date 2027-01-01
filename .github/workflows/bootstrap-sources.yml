@@ -1,0 +1,34 @@
+name: Bootstrap source files
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.bootstrap/**'
+
+permissions:
+  contents: write
+
+jobs:
+  bootstrap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download source files
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 --max-time 120 "https://aka.doubaocdn.com/s/atsyhsxZOk" -o "maplebirch/src/longercombat.js"
+          curl -fsSL --retry 3 --max-time 120 "https://aka.doubaocdn.com/s/gUKPaTXYNZ" -o "simple-framework/src/longercombat.js"
+
+      - name: Verify and commit
+        run: |
+          set -euo pipefail
+          test -s "maplebirch/src/longercombat.js"
+          test -s "simple-framework/src/longercombat.js"
+          rm -rf .bootstrap .github/workflows/bootstrap-sources.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add full mod source files"
+          git push
